@@ -14,6 +14,12 @@ DEFAULT_MAPS = []
 DEFAULT_FAST_TIER_ROOT = "/mnt/AI/models"
 
 
+def use_config_path(path):
+    """Point the config read and write at a different file."""
+    global CONFIG_PATH
+    CONFIG_PATH = Path(path)
+
+
 def detect_base():
     """Find the ComfyUI checkout base directory.
 

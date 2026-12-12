@@ -31,4 +31,9 @@ A folder runs in link mode (one folder-level symlink to disk) or tier mode
     venv/bin/python comfyui_symlink_tui.py
 
 State lives in symlink_map.json, move_log.json, and undo_log.json beside the
-script. The filesystem is the source of truth for per-file tier.
+script. The filesystem is the source of truth for per-file tier. The app to
+disk to branch mapping lives in symlink_map.json, one entry per managed folder.
+
+Use --config to read and write a different config file:
+
+    venv/bin/python comfyui_symlink_tui.py --config /path/to/other.json
