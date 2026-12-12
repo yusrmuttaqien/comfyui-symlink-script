@@ -153,10 +153,15 @@ def reconcile(view_root, home_root, fast_root):
     """
     view_root = Path(view_root)
     home_root = Path(home_root)
+    fast_root = Path(fast_root)
     home_files = set()
     for dp, _d, fns in os.walk(str(home_root)):
         for fn in fns:
             home_files.add(str((Path(dp) / fn).relative_to(home_root)))
+    fast_files = set()
+    for dp, _d, fns in os.walk(str(fast_root)):
+        for fn in fns:
+            fast_files.add(str((Path(dp) / fn).relative_to(fast_root)))
     view_rels = set()
     for dp, _d, fns in os.walk(str(view_root)):
         for fn in fns:
@@ -166,6 +171,11 @@ def reconcile(view_root, home_root, fast_root):
         vp = view_root / rel
         vp.parent.mkdir(parents=True, exist_ok=True)
         os.symlink(str(home_root / rel), str(vp))
+        created += 1
+    for rel in (fast_files - view_rels) - home_files:
+        vp = view_root / rel
+        vp.parent.mkdir(parents=True, exist_ok=True)
+        os.symlink(str(fast_root / rel), str(vp))
         created += 1
     removed = 0
     for rel in view_rels:

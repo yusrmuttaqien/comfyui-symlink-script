@@ -24,6 +24,10 @@ A folder runs in link mode (one folder-level symlink to disk) or tier mode
 - f to branch, b to disk, s setup, u undo, y reconcile, h hidden
 - space select, r refresh, q back
 
+Reconcile (y) walks both the disk and the branch folder. It creates a symlink
+for every file missing from the app folder and removes symlinks whose target is
+gone, so a new file dropped into either tier appears after a reconcile.
+
 ## Install
 
     python3 -m venv venv
