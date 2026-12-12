@@ -9,14 +9,7 @@ UNDO_LOG_PATH = SCRIPT_DIR / "undo_log.json"
 
 # mode "tier" = per-file tiering, real folder on NVMe with per-file symlinks.
 # mode "link" = folder-level lifecycle, folder-level symlink to target.
-DEFAULT_MAPS = [
-    {"app": "ComfyUI/models", "disk": "/mnt/SSD 512GB/models",
-     "branch": "/mnt/AI/models", "mode": "tier"},
-    {"app": "ComfyUI/input", "disk": "/mnt/AI/medias", "mode": "link"},
-    {"app": "ComfyUI/output", "disk": "/mnt/AI/medias", "mode": "link"},
-    {"app": "ComfyUI/user/default/workflows", "disk": "/mnt/AI/workflows",
-     "mode": "link"},
-]
+DEFAULT_MAPS = []
 
 DEFAULT_FAST_TIER_ROOT = "/mnt/AI/models"
 
