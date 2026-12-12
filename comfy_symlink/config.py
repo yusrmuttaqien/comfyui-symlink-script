@@ -4,8 +4,6 @@ from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent.parent
 CONFIG_PATH = SCRIPT_DIR / "symlink_map.json"
-MOVE_LOG_PATH = SCRIPT_DIR / "move_log.json"
-UNDO_LOG_PATH = SCRIPT_DIR / "undo_log.json"
 
 # mode "tier" = per-file tiering, real folder on NVMe with per-file symlinks.
 # mode "link" = folder-level lifecycle, folder-level symlink to target.
@@ -18,6 +16,13 @@ def use_config_path(path):
     """Point the config read and write at a different file."""
     global CONFIG_PATH
     CONFIG_PATH = Path(path)
+
+
+def _log_path(name):
+    """Move and undo logs live beside the config file."""
+    p = CONFIG_PATH.parent / name
+    p.parent.mkdir(parents=True, exist_ok=True)
+    return p
 
 
 def detect_base():
@@ -64,33 +69,36 @@ def load_config():
 
 
 def save_config(cfg):
+    CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
     CONFIG_PATH.write_text(json.dumps(cfg, indent=4))
 
 
 def load_move_log():
-    if MOVE_LOG_PATH.exists():
+    p = _log_path("move_log.json")
+    if p.exists():
         try:
-            return json.loads(MOVE_LOG_PATH.read_text())
+            return json.loads(p.read_text())
         except Exception:
             return []
     return []
 
 
 def save_move_log(log):
-    MOVE_LOG_PATH.write_text(json.dumps(log, indent=4))
+    _log_path("move_log.json").write_text(json.dumps(log, indent=4))
 
 
 def load_undo_log():
-    if UNDO_LOG_PATH.exists():
+    p = _log_path("undo_log.json")
+    if p.exists():
         try:
-            return json.loads(UNDO_LOG_PATH.read_text())
+            return json.loads(p.read_text())
         except Exception:
             return []
     return []
 
 
 def save_undo_log(log):
-    UNDO_LOG_PATH.write_text(json.dumps(log, indent=4))
+    _log_path("undo_log.json").write_text(json.dumps(log, indent=4))
 
 
 def push_undo(log, entry):
