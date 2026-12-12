@@ -34,10 +34,11 @@ gone, so a new file dropped into either tier appears after a reconcile.
     venv/bin/pip install -r requirements.txt
     venv/bin/python comfyui_symlink_tui.py
 
-State lives in three files that share one folder: symlink_map.json holds the
-app to disk to branch mapping, move_log.json and undo_log.json hold the move
-history. By default they sit beside the script. The filesystem is the source of
-truth for per-file tier.
+State lives in three files that share one folder. The main file, symlink_map.json
+by default, holds the app to disk to branch mapping. The script creates two
+sidecar files beside it, move_log.json and undo_log.json, which hold the move
+history. By default all three sit beside the script. The filesystem is the
+source of truth for per-file tier.
 
 Use --config to point the whole set at another folder:
 
