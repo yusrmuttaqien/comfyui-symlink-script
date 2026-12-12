@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+venv/
+symlink_map.json
+move_log.json
+undo_log.json
