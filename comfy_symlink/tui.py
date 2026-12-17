@@ -500,7 +500,7 @@ class RegisterScreen(ModalScreen):
             yield Label("Register folder", classes="title")
             with Horizontal():
                 yield Label("app")
-                yield Input(placeholder="ComfyUI/models", id="app")
+                yield Input(placeholder="path relative to base, e.g. models", id="app")
             with Horizontal():
                 yield Label("disk")
                 yield Input(placeholder="/mnt/SSD 512GB/models", id="disk")
